@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MintyHustle | Digital Entrepreneur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              minty: {
+                base: '#FFF5F7',
+                pink: '#F6C1D1',
+                green: '#CFF3E6',
+                cream: '#FFF9F5',
+                charcoal: '#2E2E2E',
+                gray: '#4A4A4A'
+              }
+            },
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+            },
+            boxShadow: {
+              'glow-pink': '0 0 80px -20px rgba(246, 193, 209, 0.6)',
+              'premium-card': '0 20px 40px -20px rgba(46, 46, 46, 0.05), 0 0 20px rgba(255, 255, 255, 0.5) inset',
+              'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.05)',
+              'inner-light': 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.6)',
+              '3d': '0 10px 20px -5px rgba(46, 46, 46, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.02), 0 8px 10px -6px rgba(0, 0, 0, 0.02)',
+            },
+            animation: {
+              'float': 'float 8s ease-in-out infinite',
+              'float-slow': 'float 12s ease-in-out infinite',
+              'float-subtle': 'float-subtle 6s ease-in-out infinite',
+              'blob': 'blob 20s infinite',
+              'fade-up': 'fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'pulse-slow': 'pulse-glow 8s infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' },
+              },
+              'float-subtle': {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-8px)' },
+              },
+              'pulse-glow': {
+                '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+                '50%': { opacity: '0.4', transform: 'scale(1.05)' },
+              },
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              fadeUp: {
+                '0%': { opacity: '0', transform: 'translateY(40px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #FFF5F7;
+        color: #2E2E2E;
+        overflow-x: hidden;
+        cursor: default; 
+      }
+
+      /* Refined Noise Texture */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+      }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .perspective-1000 {
+        perspective: 1000px;
+      }
+      .perspective-2000 {
+        perspective: 2000px;
+      }
+      .preserve-3d {
+        transform-style: preserve-3d;
+      }
+      
+      /* Cursor Glow */
+      .cursor-glow {
+        position: fixed;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(246, 193, 209, 0.4) 0%, rgba(255, 245, 247, 0) 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: multiply;
+        filter: blur(40px);
+        transition: transform 0.15s ease-out, opacity 0.3s ease;
+      }
+
+      /* Premium Glass Card */
+      .glass-card {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.3) 100%);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Rounded 3D Box */
+      .box-3d {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 2rem;
+        box-shadow: 
+            0 10px 30px -5px rgba(46, 46, 46, 0.06),
+            0 4px 6px -2px rgba(246, 193, 209, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.8),
+            0 8px 0 rgba(230, 230, 230, 0.3);
+      }
+      
+      .glass-nav {
+        background: rgba(255, 245, 247, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #FFF5F7;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #F6C1D1;
+        border-radius: 4px;
+        border: 2px solid #FFF5F7;
+      }
+    </style>
+
+<link rel="stylesheet" href="/index.css">
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+  <script type="module" crossorigin src="./assets/index-BiDP5nY4.js"></script>
+</head>
+  <body>
+    <div id="root"></div>
+</body>
+</html>
